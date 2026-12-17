@@ -1,5 +1,157 @@
 [
+{
+    "slug": "florence-in-two-days-oltrarno-duomo",
+    "title": "Florence in Two Days: The Duomo, Oltrarno & a Slower Side of the City",
+    "country": "Italy",
+    "image": "italy",
+    "excerpt": "A thoughtful two-day Florence plan that balances the headline art with market lunches, artisan streets and unhurried evenings across the Arno.",
+    "date": "17 Dec 2026",
+    "readTime": "8 min read",
+    "author": "Elena Marchetti",
+    "blocks": [
+      {
+        "paragraphs": [
+          "Florence rewards a little restraint. Its centre is compact, but the museums, churches and viewpoints can fill every hour if you let them. With two days, choose one major museum, leave room for the streets between sights and cross the Arno for a different rhythm in Oltrarno.",
+          "The plan below works best with timed museum entry booked ahead. Opening hours and access rules can change, so check official sites before you travel, especially around holidays and religious services."
+        ]
+      },
+      {
+        "heading": "Day one: the historic centre",
+        "paragraphs": [
+          "Start early around the Duomo complex, when the lanes are quieter. The cathedral interior is free to enter when open, while the dome, bell tower and museum use timed or combined tickets. Pick the climb that suits your energy rather than trying to do every viewpoint in one morning.",
+          "Walk through Piazza della Signoria toward the Arno, then pause for lunch near Sant'Ambrogio or the Mercato Centrale. In the afternoon, reserve either the Uffizi or the Accademia; seeing both properly in a single day can make the visit feel like a checklist. Finish with a slow walk along the river as the light changes."
+        ]
+      },
+      {
+        "heading": "Day two: Oltrarno and the view from above",
+        "paragraphs": [
+          "Cross Ponte Vecchio before the busiest part of the day and explore Santo Spirito and the streets around Via Maggio. Oltrarno is known for workshops and smaller galleries, but the most enjoyable moments often come from stopping for coffee, looking into an open bottega and taking a quieter side street.",
+          "In the afternoon, choose Palazzo Pitti and the Boboli Gardens, or keep the schedule open and walk uphill toward Piazzale Michelangelo. San Miniato al Monte sits above it and is a calmer place to take in the city, provided you check visiting hours in advance."
+        ]
+      },
+      {
+        "heading": "Small choices that make the weekend easier",
+        "list": [
+          "Stay within walking distance of the centre or near a tram stop if arriving with luggage.",
+          "Book one major museum time slot and build the rest of the day around it.",
+          "Wear comfortable shoes; polished stone streets and stair climbs add up quickly.",
+          "Leave an evening unscheduled for a long dinner rather than crossing town for one more sight.",
+          "Use the regional train for day trips only if you are willing to give Florence a full day less."
+        ]
+      },
+      {
+        "heading": "A weekend with room to breathe",
+        "paragraphs": [
+          "Two days cannot cover every collection in Florence, and that is part of the point. A focused museum visit, a walk through Oltrarno and a few generous pauses will give you a more memorable sense of the city than racing between every landmark."
+        ]
+      }
+    ]
+  },
   {
+    "slug": "jaipur-beyond-amber-fort-pink-city-guide",
+    "title": "Jaipur Beyond Amber Fort: Havelis, Bazaars & the Pink City's Everyday Life",
+    "country": "India",
+    "image": "hotel-jaipur",
+    "excerpt": "Look beyond the famous fort with a gentle route through Jaipur's old city, neighbourhood markets, stepwells and craft traditions.",
+    "date": "17 Dec 2026",
+    "readTime": "8 min read",
+    "author": "Arjun Mehta",
+    "blocks": [
+      {
+        "paragraphs": [
+          "Amber Fort is a highlight, but Jaipur is more than a day trip to a hilltop palace. The old city's grid of broad streets and smaller lanes is still part of daily life: shopkeepers open shutters, families visit temples and makers work behind modest storefronts. Give yourself time to look around between the monuments.",
+          "A relaxed visit works best over two or three days. Start early for the outdoor sights, take a slower afternoon break and check local opening days before setting out; museums and monuments can have different schedules."
+        ]
+      },
+      {
+        "heading": "Begin with the old city's landmarks",
+        "paragraphs": [
+          "The City Palace and Jantar Mantar sit close together, making them a natural morning pairing. The astronomical instruments at Jantar Mantar are easier to appreciate with a guide or a little reading beforehand; each structure was designed to answer a different question about the sky.",
+          "Hawa Mahal is most striking from the street, where its many windows catch the morning light. Rather than spending too long in traffic for a quick photograph, combine the view with a walk through nearby lanes and a stop for chai or breakfast."
+        ]
+      },
+      {
+        "heading": "Make space for neighbourhood Jaipur",
+        "paragraphs": [
+          "The bazaars are often grouped by craft and trade. Johari Bazaar is associated with jewellery, while Bapu Bazaar is a busy place to browse textiles and everyday goods. Go with a short list, ask before photographing people or workshops and take your time comparing workmanship instead of buying from the first stall.",
+          "For a change of pace, visit a stepwell or a quieter garden on the edge of the centre. Panna Meena ka Kund is a popular stop near Amber, but access rules can change and the steps are not always open for visitors to walk on. Treat it as a place to observe respectfully, not a photo prop."
+        ]
+      },
+      {
+        "heading": "Amber Fort without the rush",
+        "paragraphs": [
+          "Arrive near opening time to explore the courtyards before the strongest midday heat. The fort is large and uneven underfoot, so allow more time than a quick visit suggests. A licensed local guide can help explain the water systems, painted rooms and layers of Rajput and Mughal design.",
+          "If you have an extra day, consider a craft workshop or a short excursion outside the centre rather than adding another palace to the itinerary. Jaipur's block printing, blue pottery and gemstone traditions are best understood by seeing how the work is made."
+        ]
+      },
+      {
+        "heading": "Practical notes for a comfortable visit",
+        "list": [
+          "Use a trusted driver or app-based taxi for longer distances, and agree on any waiting time before a day trip.",
+          "Carry water and sun protection; shaded stretches can be limited around monuments.",
+          "Dress comfortably and respectfully, especially when entering religious sites.",
+          "Ask permission before photographing artisans, shopkeepers or worshippers.",
+          "Keep shopping relaxed: compare quality, ask about materials and avoid pressure to buy."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "first-time-guide-fes-medina",
+    "title": "A First-Timer's Guide to Fes: Finding Your Way Through the Medina",
+    "country": "Morocco",
+    "image": "morocco",
+    "excerpt": "How to enjoy Fes el-Bali's workshops, historic lanes and food traditions while keeping your first visit calm and curious.",
+    "date": "17 Dec 2026",
+    "readTime": "9 min read",
+    "author": "Yasmine El Idrissi",
+    "blocks": [
+      {
+        "paragraphs": [
+          "Fes el-Bali is a living medina, not an open-air museum. Its narrow lanes carry residents, deliveries, students and visitors through a dense historic centre where a turn can lead from a quiet courtyard to a busy market in seconds. The best first visit leaves room to get pleasantly lost while keeping a simple plan for finding your way back.",
+          "A licensed local guide is especially useful for a first walk. Agree on the route and length before setting off, and remember that some workshops and religious spaces are private or have visitor restrictions."
+        ]
+      },
+      {
+        "heading": "Start with an orientation walk",
+        "paragraphs": [
+          "Begin at one of the main gates and learn a few reliable landmarks: a large mosque or madrasa exterior, a public square, and the route back to your riad. Many of the medina's most important religious buildings are not open to non-Muslim visitors, but their doors and surrounding streets still reveal a great deal about the city's architecture and daily rhythms.",
+          "The famous tanneries are working places. Viewpoints usually involve a shop or terrace, so you can politely decline a purchase and leave a small tip if someone has taken time to explain the view. Ask before photographing workers, and do not lean over ledges for a closer shot."
+        ]
+      },
+      {
+        "heading": "Follow the crafts, not just the map",
+        "paragraphs": [
+          "Fes is known for leather, ceramics, metalwork and carved plaster. A thoughtful workshop visit is more rewarding when you ask how a piece is made and how long the process takes. If you are considering a purchase, check dimensions, material and shipping arrangements before agreeing; handmade work varies and a careful comparison is normal.",
+          "Outside the main shopping lanes, look for the sound of a hammer in a metalworker's alley or the smell of bread from a neighbourhood oven. These everyday details are part of the medina's character and are often more memorable than a string of quick stops."
+        ]
+      },
+      {
+        "heading": "Eat and pause with care",
+        "paragraphs": [
+          "Try a long lunch in a traditional restaurant, then keep the afternoon light. Fes is a good place to sample slow-cooked tagines, pastilla and seasonal sweets, but menus and opening hours vary. If you have dietary needs, explain them clearly and confirm ingredients before ordering.",
+          "A riad's rooftop or courtyard can be a welcome quiet break. In the evening, choose a well-lit route back and ask your accommodation for the best directions; map apps can struggle with the medina's covered passages and tiny lanes."
+        ]
+      },
+      {
+        "heading": "A few useful medina habits",
+        "list": [
+          "Save your accommodation's name and location offline, and carry its phone number.",
+          "Wear shoes with grip; the stone lanes can be steep, uneven and slick after rain.",
+          "Carry small notes for modest purchases and agreed guide tips.",
+          "Ask before photographing people, homes, workshops or religious spaces.",
+          "If someone offers directions, clarify any fee before accepting help."
+        ]
+      },
+      {
+        "heading": "Let Fes unfold at its own pace",
+        "paragraphs": [
+          "One full day gives you an introduction, but an overnight stay makes the city feel different: the lanes quieten, the morning calls begin and shopkeepers prepare for the day. Plan a few anchors, then leave enough time to notice the sounds, smells and small exchanges that make the medina more than a list of landmarks."
+        ]
+      }
+    ]
+  },
+{
     "slug": "10-day-italy-itinerary",
     "title": "10-Day Italy Itinerary: Rome, Tuscany & the Amalfi Coast",
     "country": "Italy",
