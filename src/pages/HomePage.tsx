@@ -108,7 +108,7 @@ function ToursSection() {
           onPrev={() => scrollRow(row, -1)}
           onNext={() => scrollRow(row, 1)}
         />
-        <div ref={row} className="no-scrollbar -mx-4 flex snap-x gap-6 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+        <div ref={row} className="no-scrollbar -mx-4 flex snap-x gap-6 overflow-x-auto pl-6 pr-4 pb-2 sm:mx-0 sm:px-0">
           {tours.map((t) => (
             <TourCard key={t.id} tour={t} data-card="" className="w-[82%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]" />
           ))}
@@ -257,7 +257,7 @@ function BlogSection() {
             </Link>
           }
         />
-        <div ref={row} className="no-scrollbar -mx-4 flex snap-x gap-6 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+        <div ref={row} className="no-scrollbar -mx-4 flex snap-x gap-6 overflow-x-auto pl-6 pr-4 pb-2 sm:mx-0 sm:px-0">
           {posts.map((p) => (
             <BlogCard key={p.slug} post={p} data-card="" className="w-[82%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]" />
           ))}
