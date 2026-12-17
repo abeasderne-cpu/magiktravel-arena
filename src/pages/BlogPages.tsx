@@ -78,7 +78,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
             ))}
           </div>
           <div className="mt-10 rounded-2xl bg-surface p-6 text-sm leading-relaxed text-muted">
-            This guide contains affiliate links. If you book through them, Magik Travel earns a small commission at no extra cost to you — it's how we keep the guides free.
+            This guide may link to external provider listings. Dates, prices and booking terms are confirmed by the provider; direct listing links are not currently affiliate-tracked.
           </div>
         </article>
 

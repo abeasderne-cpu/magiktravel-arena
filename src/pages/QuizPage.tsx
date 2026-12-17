@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "../router";
 import { countries, destinations, hotels, quizQuestions, tours, type Country, type QuizIcon } from "../data";
 import { useBlogPosts } from "../blogStore";
-import { Button, Container, Flag, Stars } from "../ui";
+import { Button, Container, Flag } from "../ui";
 import { TourCard } from "../components/TourCard";
 import { cn } from "../utils/cn";
 import { IconArrowLeft, IconArrowRight, IconBag, IconCheck, IconCompass, IconLandmark, IconMountain, IconSparkles, IconSun, IconUtensils, IconWaves } from "../icons";
@@ -100,15 +100,15 @@ export function QuizPage() {
 
         <section className="mt-14 grid gap-6 lg:grid-cols-2">
           {stay && (
-            <div className="flex gap-4 rounded-xl border border-line p-4">
-              <img src={stay.image} alt={stay.name} className="h-28 w-36 shrink-0 rounded-lg object-cover" />
+            <div className="flex flex-col gap-4 rounded-xl border border-line p-4 sm:flex-row">
+              <img src={stay.image} alt={`Illustrative view of ${stay.city}, not a property photograph`} className="h-40 w-full shrink-0 rounded-lg object-cover sm:h-28 sm:w-36" />
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted">Stay here</p>
                 <p className="mt-1 text-lg font-semibold">{stay.name}</p>
                 <p className="text-sm text-muted">
-                  {stay.city} · from ${stay.price}/night
+                  {stay.city} · rooms and current rates on Klook
                 </p>
-                <Stars rating={stay.stars} size={13} className="mt-1" />
+                <a href={stay.klookUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">View stay on Klook</a>
               </div>
             </div>
           )}

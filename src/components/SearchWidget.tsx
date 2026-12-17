@@ -1,37 +1,58 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { navigate } from "../router";
-import { cityOptions, dateOptions } from "../data";
+import { dateOptions, flightDeals, hotels } from "../data";
+import { experiences } from "../catalog";
 import { cn } from "../utils/cn";
 import { IconBed, IconCalendar, IconChevronDown, IconCompass, IconMapPin, IconPlane, IconSearch, IconUsers } from "../icons";
 
 type Mode = "Flights" | "Hotels" | "Activities";
 
 const modes: { id: Mode; icon: typeof IconPlane; hint: string }[] = [
-  { id: "Flights", icon: IconPlane, hint: "Compare fares from 40+ airlines" },
-  { id: "Hotels", icon: IconBed, hint: "Boutique stays, riads & palaces" },
-  { id: "Activities", icon: IconCompass, hint: "Handpicked tours & tickets" },
+  { id: "Flights", icon: IconPlane, hint: "Explore route ideas and check live fares with Aviasales" },
+  { id: "Hotels", icon: IconBed, hint: "Browse popular stays in Italy, India and Morocco" },
+  { id: "Activities", icon: IconCompass, hint: "Discover tours and experiences across all three countries" },
 ];
 
 const fieldCls =
   "h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-sm text-ink placeholder:text-muted transition outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
 
-export function SearchWidget({ className }: { className?: string }) {
-  const [mode, setMode] = useState<Mode>("Flights");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+export function SearchWidget({
+  className,
+  defaultMode = "Flights",
+  initialFrom = "",
+  initialTo = "",
+}: {
+  className?: string;
+  defaultMode?: Mode;
+  initialFrom?: string;
+  initialTo?: string;
+}) {
+  const [mode, setMode] = useState<Mode>(defaultMode);
+  const [from, setFrom] = useState(initialFrom);
+  const [to, setTo] = useState(initialTo);
   const [date, setDate] = useState("");
   const [travelers, setTravelers] = useState("2");
   const [error, setError] = useState("");
 
+  useEffect(() => setMode(defaultMode), [defaultMode]);
+  useEffect(() => setFrom(initialFrom), [initialFrom]);
+  useEffect(() => setTo(initialTo), [initialTo]);
+
   const hint = modes.find((m) => m.id === mode)?.hint ?? "";
+  const destinations = mode === "Flights"
+    ? [...new Set(flightDeals.map((flight) => flight.city))]
+    : mode === "Hotels"
+      ? [...new Set(hotels.map((hotel) => hotel.city))]
+      : [...new Set([...experiences.map((experience) => experience.city), "Amalfi Coast", "Sahara", "Positano", "Agra"])];
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!to.trim()) {
-      setError(mode === "Activities" ? "Tell us where you're headed." : "Please add a destination.");
+    if (mode === "Flights" && !to.trim()) {
+      setError("Please add a flight destination.");
       return;
     }
-    const p = new URLSearchParams({ type: mode.toLowerCase(), from, to, date, travelers });
+    const p = new URLSearchParams({ type: mode.toLowerCase(), to, date, travelers });
+    if (mode === "Flights") p.set("from", from);
     navigate(`/search?${p.toString()}`);
   };
 
@@ -64,22 +85,27 @@ export function SearchWidget({ className }: { className?: string }) {
         })}
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto]">
-        <label className="relative block">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
-            <IconPlane size={16} />
-          </span>
-          <input list="cities" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="From" className={fieldCls} aria-label="From" />
-        </label>
+      <div className={cn("mt-4 grid gap-3 sm:grid-cols-2", mode === "Flights" ? "lg:grid-cols-[1fr_1fr_1fr_1fr_auto]" : "lg:grid-cols-[1.5fr_1fr_1fr_auto]")}>
+        {mode === "Flights" && (
+          <label className="relative block">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
+              <IconPlane size={16} />
+            </span>
+            <input list="flight-origins" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="From" className={fieldCls} aria-label="From" />
+          </label>
+        )}
         <label className="relative block">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
             <IconMapPin size={16} />
           </span>
-          <input list="cities" value={to} onChange={(e) => setTo(e.target.value)} placeholder="To" className={fieldCls} aria-label="To" />
+          <input list="destinations" value={to} onChange={(e) => setTo(e.target.value)} placeholder={mode === "Flights" ? "To" : "City, country or experience"} className={fieldCls} aria-label={mode === "Flights" ? "To" : "Destination or experience"} />
         </label>
-        <datalist id="cities">
-          {cityOptions.map((c) => (
-            <option key={c} value={c} />
+        <datalist id="flight-origins">
+          {[...new Set(flightDeals.map((flight) => flight.from.replace(/ \(.*\)/, "")))].map((city) => <option key={city} value={city} />)}
+        </datalist>
+        <datalist id="destinations">
+          {destinations.map((city) => (
+            <option key={city} value={city} />
           ))}
         </datalist>
         <label className="relative block">
@@ -119,7 +145,7 @@ export function SearchWidget({ className }: { className?: string }) {
 
       {error && <p className="mt-3 text-sm text-danger">{error}</p>}
       <p className="mt-3 text-xs text-muted">
-        {hint} · Partnering with <span className="font-semibold text-ink">Travelpayouts</span>
+        {hint}. Select dates and confirm current prices on the provider's website.
       </p>
     </form>
   );

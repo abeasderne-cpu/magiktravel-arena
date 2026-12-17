@@ -1,7 +1,6 @@
-import { Link } from "../router";
 import { destinations, hotels, tours, type Country } from "../data";
 import { useBlogPosts } from "../blogStore";
-import { Container, Kicker, LinkButton, SectionHeader, Stars } from "../ui";
+import { Container, Kicker, LinkButton, SectionHeader } from "../ui";
 import { TourCard } from "../components/TourCard";
 import { BlogCard } from "../components/BlogCard";
 import { IconArrowRight, IconCalendar, IconGlobe, IconLandmark, IconPlane, IconSparkles } from "../icons";
@@ -56,7 +55,7 @@ export function DestinationPage({ country }: { country: Country }) {
         </ul>
 
         <section className="mt-14">
-          <SectionHeader title={`Tours & experiences in ${country}`} subtitle={`${countryTours.length} handpicked experiences, all with free cancellation.`} />
+          <SectionHeader title={`Tours & experiences in ${country}`} subtitle={`${countryTours.length} editorial trip ideas. Check live options and terms on Klook.`} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {countryTours.map((t) => (
               <TourCard key={t.id} tour={t} />
@@ -66,36 +65,29 @@ export function DestinationPage({ country }: { country: Country }) {
 
         {countryHotels.length > 0 && (
           <section className="mt-14">
-            <SectionHeader title={`Where to stay in ${country}`} />
+            <SectionHeader title={`Where to stay in ${country}`} subtitle="Popular stays with live rooms and rates on Klook." />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {countryHotels.map((h) => (
                 <div key={h.id} className="group overflow-hidden rounded-xl border border-line bg-white shadow-card">
-                  <Link to={`/search?type=hotels&to=${encodeURIComponent(h.city)}`} className="block aspect-[3/2] overflow-hidden">
-                    <img src={h.image} alt={h.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  </Link>
+                  <div className="aspect-[3/2] overflow-hidden">
+                    <img src={h.image} alt={`Illustrative view of ${h.city}, not a property photograph`} className="h-full w-full object-cover" />
+                  </div>
                   <div className="p-5">
                     <p className="text-lg font-semibold">
                       {h.name} <span className="text-sm font-normal text-muted">· {h.city}</span>
                     </p>
-                    <div className="mt-1.5 flex items-center gap-2">
-                      <Stars rating={h.stars} size={14} />
-                      <span className="text-xs text-muted">
-                        {h.rating} · {h.reviews.toLocaleString()} reviews
-                      </span>
-                    </div>
                     <p className="mt-2 text-sm text-muted">{h.tagline}</p>
-                    <div className="mt-4 flex items-center justify-between">
-                      <p className="text-sm">
-                        from <span className="text-lg font-bold tabular-nums">${h.price}</span> <span className="text-muted">/ night</span>
-                      </p>
-                      <LinkButton to={`/search?type=hotels&to=${encodeURIComponent(h.city)}`} size="sm">
-                        View Best Rates
-                      </LinkButton>
+                    <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-xs text-muted">Representative image. Verify availability on Klook.</p>
+                      <a href={h.klookUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-3.5 text-sm font-semibold text-white hover:bg-brand-dark">
+                        View on Klook
+                      </a>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
+            <LinkButton to={`/search?type=hotels&country=${country}`} variant="outline" className="mt-6">Browse all {country} stays <IconArrowRight size={16} /></LinkButton>
           </section>
         )}
 
@@ -121,7 +113,7 @@ export function DestinationPage({ country }: { country: Country }) {
         </section>
 
         <p className="mt-8 flex items-center gap-2 text-sm text-muted">
-          <IconLandmark size={16} className="text-brand" /> Our {country} picks are booked through Viator, GetYourGuide and Travelpayouts partners.
+          <IconLandmark size={16} className="text-brand" /> Verify current tour and stay details on the booking provider before paying.
         </p>
       </Container>
     </>

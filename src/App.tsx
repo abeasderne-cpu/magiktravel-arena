@@ -24,7 +24,7 @@ export default function App() {
 
   let page;
   if (!a) page = <HomePage />;
-  else if (a === "tour" && b) page = <TourDetailPage slug={b} params={route.params} />;
+  else if (a === "tour" && b) page = <TourDetailPage slug={b} />;
   else if (a === "blog" && b) page = <BlogPostPage slug={b} />;
   else if (a === "blog") page = <BlogIndexPage />;
   else if (a === "destinations" && b && isCountry(b)) page = <DestinationPage country={b} />;

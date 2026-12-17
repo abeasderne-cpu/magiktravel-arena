@@ -13,9 +13,10 @@ export function TravelpayoutsWidget({ src, label }: { src: string; label: string
     script.async = true;
     script.src = src;
     script.charset = "utf-8";
-    ref.current.appendChild(script);
+    const host = ref.current;
+    host.replaceChildren(script);
     return () => {
-      script.remove();
+      host.replaceChildren();
     };
   }, [src]);
 

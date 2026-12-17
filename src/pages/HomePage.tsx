@@ -2,7 +2,7 @@ import { useRef, useState, type RefObject } from "react";
 import { Link, navigate } from "../router";
 import { countries, destinations, flightDeals, hotels, images, tours } from "../data";
 import { useBlogPosts } from "../blogStore";
-import { Button, Container, Kicker, LinkButton, PartnerNote, SectionHeader, Stars } from "../ui";
+import { Button, Container, Kicker, PartnerNote, SectionHeader } from "../ui";
 import { cn } from "../utils/cn";
 import { SearchWidget } from "../components/SearchWidget";
 import { TourCard } from "../components/TourCard";
@@ -42,10 +42,10 @@ function Hero() {
 }
 
 const trust = [
-  { icon: IconBadge, title: "No booking fees", text: "You pay the partner's price — nothing added." },
-  { icon: IconCircleCheck, title: "Instant confirmation", text: "Vouchers by email the moment you book." },
-  { icon: IconShield, title: "Best price guaranteed", text: "Found it cheaper? We'll match it." },
-  { icon: IconHeadphones, title: "24/7 support", text: "Real humans, in your time zone." },
+  { icon: IconBadge, title: "Curated ideas", text: "Explore stays and experiences across three countries." },
+  { icon: IconCircleCheck, title: "Compare first", text: "Review provider details before choosing your dates." },
+  { icon: IconShield, title: "Provider checkout", text: "Booking and payment happen on the provider's site." },
+  { icon: IconHeadphones, title: "Travel guides", text: "Plan with practical itineraries and destination tips." },
 ];
 
 function TrustStrip() {
@@ -72,7 +72,7 @@ function FeaturedDestinations() {
   return (
     <section className="py-12 sm:py-16">
       <Container>
-        <SectionHeader title="Featured Destinations" subtitle="Three countries, one simple booking flow." />
+        <SectionHeader title="Featured Destinations" subtitle="Three countries, practical travel ideas in one place." />
         <div className="grid gap-6 sm:grid-cols-3">
           {countries.map((c) => {
             const d = destinations[c];
@@ -103,8 +103,8 @@ function ToursSection() {
     <section className="py-12 sm:py-16">
       <Container>
         <SectionHeader
-          title="Top-Rated Experiences & Tours"
-          subtitle="Handpicked by our editors, bookable in minutes."
+          title="Featured Experiences & Tours"
+          subtitle="Popular experience ideas. Compare dates and terms on Klook."
           onPrev={() => scrollRow(row, -1)}
           onNext={() => scrollRow(row, 1)}
         />
@@ -181,7 +181,7 @@ function DealsSection() {
         <div className={cn("grid gap-6", tab === "all" ? "lg:grid-cols-[1fr_1.45fr]" : "max-w-3xl")}>
           {tab !== "hotels" && (
           <div className="rounded-xl border border-line bg-white p-6 shadow-card">
-            <h3 className="text-xl font-bold">Trending Flight Deals</h3>
+            <h3 className="text-xl font-bold">Flight Route Ideas</h3>
             <ul className="mt-2 divide-y divide-line">
               {flightDeals.slice(0, 3).map((f) => (
                 <li key={f.id}>
@@ -196,7 +196,7 @@ function DealsSection() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-muted">from</p>
+                      <p className="text-xs text-muted">example fare</p>
                       <p className="font-bold tabular-nums">${f.price}</p>
                     </div>
                   </Link>
@@ -214,25 +214,24 @@ function DealsSection() {
 
           {tab !== "flights" && (
           <div className="rounded-xl border border-line bg-white p-6 shadow-card">
-            <h3 className="text-xl font-bold">Curated Hotels & Riads</h3>
+            <h3 className="text-xl font-bold">Popular Stays</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              {hotels.map((h) => (
+              {hotels.slice(0, 3).map((h) => (
                 <div key={h.id} className="flex flex-col">
-                  <Link to={`/search?type=hotels&to=${encodeURIComponent(h.city)}`} className="block aspect-[4/3] overflow-hidden rounded-lg bg-surface">
-                    <img src={h.image} alt={h.name} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
-                  </Link>
+                  <div className="aspect-[4/3] overflow-hidden rounded-lg bg-surface">
+                    <img src={h.image} alt={`Illustrative view of ${h.city}, not a property photograph`} className="h-full w-full object-cover" loading="lazy" />
+                  </div>
                   <p className="mt-3 text-sm font-semibold leading-snug">
                     {h.name} <span className="font-normal text-muted">({h.city})</span>
                   </p>
-                  <Stars rating={h.stars} size={13} className="mt-1" />
-                  <p className="mt-1 text-xs text-muted">from ${h.price} / night</p>
-                  <LinkButton to={`/search?type=hotels&to=${encodeURIComponent(h.city)}`} size="sm" className="mt-3 w-full text-xs">
-                    View Best Rates
-                  </LinkButton>
+                  <p className="mt-1 text-xs text-muted">Check live rooms and rates on Klook</p>
+                  <a href={h.klookUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-lg bg-brand px-3 text-xs font-semibold text-white hover:bg-brand-dark">
+                    View on Klook
+                  </a>
                 </div>
               ))}
             </div>
-            <PartnerNote className="mt-4" />
+            <Link to="/search?type=hotels" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">Browse all {hotels.length} stays <IconArrowRight size={14} /></Link>
           </div>
           )}
         </div>

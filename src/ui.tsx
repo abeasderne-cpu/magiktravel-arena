@@ -2,6 +2,7 @@ import { useEffect, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type R
 import { cn } from "./utils/cn";
 import type { Country } from "./data";
 import { IconChevronLeft, IconChevronRight, IconStar, IconX } from "./icons";
+import { hrefFor } from "./router";
 
 export type Variant = "primary" | "outline" | "ghost" | "dark" | "soft";
 export type Size = "sm" | "md" | "lg";
@@ -45,7 +46,7 @@ export function LinkButton({
   ...p
 }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; variant?: Variant; size?: Size }) {
   return (
-    <a href={`#${to}`} className={cn(base, variants[variant], sizes[size], className)} {...p}>
+    <a href={hrefFor(to)} className={cn(base, variants[variant], sizes[size], className)} {...p}>
       {children}
     </a>
   );

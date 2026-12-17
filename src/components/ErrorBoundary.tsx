@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { navigate } from "../router";
 
 interface Props {
   children: ReactNode;
@@ -27,7 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <p className="mt-2 text-muted">The page hit an unexpected error. Reload to start again.</p>
             <button
               onClick={() => {
-                window.location.hash = "#/";
+                navigate("/");
                 window.location.reload();
               }}
               className="mt-6 rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"

@@ -1,5 +1,6 @@
 /**
- * Travelpayouts affiliate widgets — Aviasales (flights) + Klook (tours & activities).
+ * Optional Travelpayouts widgets. The Aviasales flight form does not handle
+ * hotel and activity searches; each category needs its own partner tool.
  *
  * You do NOT need the Travelpayouts API. Widgets are ready-made embed
  * scripts that already contain your partner marker, so bookings made
@@ -12,10 +13,10 @@
  *      → copy the <script src="..."> URL → paste into flightWidgetScript
  *   4. Klook → activity / tour search widget → Customize and copy
  *      → copy the <script src="..."> URL → paste into klookWidgetScript
- *   5. (Optional) Hotel widget → paste into hotelWidgetScript
- *   6. Rebuild & redeploy — the widgets replace the demo results
+ *   5. (Optional) A hotel-program widget → paste into hotelWidgetScript
+ *   6. Rebuild & redeploy — widgets appear above the curated results
  *
- * When a URL is empty, the built-in demo data is shown instead.
+ * Curated Klook stays and experiences remain visible with or without widgets.
  */
 export const TRAVELPAYOUTS = {
   /** Aviasales flight search widget script URL */
@@ -25,6 +26,19 @@ export const TRAVELPAYOUTS = {
   /** Optional hotel widget script URL (only if you add a hotel program) */
   hotelWidgetScript: "",
 };
+
+export function approvedWidgetScript(src: string): string {
+  if (!src) return "";
+  try {
+    const url = new URL(src);
+    if (url.protocol !== "https:" || !["tp.media", "tpwgts.com"].includes(url.hostname)) return "";
+    if (!url.searchParams.get("shmarker") && !url.searchParams.get("marker")) return "";
+    if (!url.searchParams.get("trs")) return "";
+    return url.toString();
+  } catch {
+    return "";
+  }
+}
 
 /**
  * Base URL of the blog API (Express + Postgres, see server/).

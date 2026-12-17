@@ -1,8 +1,8 @@
 # Deploying Magik Travel on a VPS
 
-The production build is a **single static file** (`dist/index.html`) — no Node.js runtime, database or environment variables are needed on the server. Any static file server (Nginx, Caddy, Apache, Docker) can host it.
+The frontend build is a single file (`dist/index.html`). The recommended Coolify deployment also runs the Node API and Postgres for the blog admin. Static hosting works for the public site, but not for editing posts or server features.
 
-> Routing uses the URL hash (`#/tour/...`, `#/blog/...`), so **no SPA rewrite rules are required** — deep links work out of the box on any static host.
+The deployed site supports clean URLs such as `/search?type=hotels` and `/blog`; standalone downloaded HTML files retain hash navigation. Static web servers need an `index.html` fallback for clean routes.
 
 ---
 
@@ -116,15 +116,11 @@ npm install && npm run build
 # then serve dist/index.html with Nginx as above
 ```
 
-## Going live with Travelpayouts widgets (Aviasales + Klook)
+## Flights, Stays and Experiences
 
-No API is required. Widgets are embed scripts from your Travelpayouts account that already contain your partner marker.
+The Aviasales flight widget handles flights only. The Hotels and Activities tabs show nine curated Klook-listed stays and thirteen experiences even when partner widgets are unavailable. Those listing links currently open Klook or Aviasales directly and **do not contain Magik Travel affiliate tracking**.
 
-1. Travelpayouts account → **Tools → Widgets**
-2. **Aviasales** → Flight search form widget → *Customize and copy* → copy the `<script src="...">` URL
-3. **Klook** → activity/tour search widget → *Customize and copy* → copy the `<script src="...">` URL
-4. Paste the URLs into `src/config.ts` (`flightWidgetScript`, `klookWidgetScript`)
-5. Rebuild & redeploy — the widgets replace the demo results on the search page, and bookings redirect to Aviasales/Klook with your commission tracked automatically.
+If your Magik Travel project has separate Travelpayouts tools, paste each account-generated script URL into `src/config.ts` (`flightWidgetScript`, `hotelWidgetScript` or `klookWidgetScript`). Only scripts from Travelpayouts with a marker and Project ID are accepted. Widgets appear above the curated suggestions rather than replacing them. To monetize individual listing CTAs, replace their direct Klook/Aviasales URLs with links generated for your **Magik Travel project** in Travelpayouts; a plain brand URL is not an affiliate link. The guide does not fake reservations or payments on this site.
 
 ## Updating the site
 
@@ -141,6 +137,6 @@ ssh user@YOUR_VPS_IP "sudo cp /tmp/index.html /var/www/magiktravel/index.html"
 | Symptom | Fix |
 | --- | --- |
 | Blank page | Check `sudo nginx -t` passes and the file exists at the configured `root`. Open browser devtools console. |
-| 404 on refresh | Not expected with hash routing. If you see it, the `root`/`index` in the server block is wrong. |
+| 404 on refresh | Clean URLs need the server to fall back to `/index.html`. The included Nginx config does this; Coolify's Dockerfile server already handles it. |
 | Old content after update | Hard-refresh (Ctrl/Cmd+Shift+R). The server block sends `Cache-Control: no-cache` for `index.html`. |
 | HTTPS errors | Run `sudo certbot --nginx -d example.com` again and check ports 80/443 are open (`sudo ufw status`). |

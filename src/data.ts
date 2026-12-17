@@ -7,6 +7,9 @@ import tajSunriseImg from "./assets/images/taj-sunrise.jpg";
 import hotelJaipurImg from "./assets/images/hotel-jaipur.jpg";
 import riadImg from "./assets/images/riad-marrakech.jpg";
 import hotelRomeImg from "./assets/images/hotel-rome.jpg";
+import florenceImg from "./assets/images/florence.jpg";
+import delhiImg from "./assets/images/delhi.jpg";
+import fesImg from "./assets/images/fes.jpg";
 import blogSeeds from "../shared/blog-seeds.json";
 
 export const images = {
@@ -19,6 +22,9 @@ export const images = {
   hotelJaipur: hotelJaipurImg,
   riad: riadImg,
   hotelRome: hotelRomeImg,
+  florence: florenceImg,
+  delhi: delhiImg,
+  fes: fesImg,
 };
 
 export const countries = ["Italy", "India", "Morocco"] as const;
@@ -56,7 +62,16 @@ export const cityOptions = [
   "Casablanca",
 ];
 
-export const dateOptions = ["Any dates", "This weekend", "Next week", "Next month", "April 2026", "May 2026", "June 2026", "September 2026", "October 2026"];
+export const dateOptions = [
+  "Any dates",
+  "This weekend",
+  "Next week",
+  "Next month",
+  ...Array.from({ length: 6 }, (_, index) => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth() + index, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  }),
+];
 
 /* ------------------------------- Destinations ------------------------------ */
 
@@ -105,7 +120,7 @@ export const destinations: Record<Country, Destination> = {
     tagline: "Imperial Cities, Riads & Desert Tours",
     image: moroccoImg,
     blurb:
-      "Labyrinthine medinas, mint tea on rooftops and a night under Saharan stars — Morocco feels a world away and is only a short flight from Europe. Our riads and desert camps are booked personally.",
+      "Labyrinthine medinas, mint tea on rooftops and a night under Saharan stars — Morocco feels a world away and is only a short flight from Europe. Discover riads and desert camps, then confirm availability with the provider.",
     bestTime: "September – May",
     currency: "Moroccan Dirham (MAD)",
     language: "Arabic, French, Amazigh",
@@ -641,52 +656,114 @@ export interface Hotel {
   name: string;
   city: string;
   country: Country;
-  stars: number;
-  price: number;
   image: string;
   tagline: string;
-  rating: number;
-  reviews: number;
+  klookUrl: string;
+  searchTerms: string[];
 }
 
 export const hotels: Hotel[] = [
   {
-    id: "sujan-rajmahal",
-    name: "Sujan Rajmahal Palace",
-    city: "Jaipur",
-    country: "India",
-    stars: 5,
-    price: 385,
-    image: hotelJaipurImg,
-    tagline: "A restored royal residence with 13 suites, formal gardens and butler service.",
-    rating: 4.9,
-    reviews: 412,
-  },
-  {
-    id: "riad-kasbah",
-    name: "Riad Kasbah",
-    city: "Marrakech",
-    country: "Morocco",
-    stars: 4.5,
-    price: 124,
-    image: riadImg,
-    tagline: "Zellige courtyards, a rooftop terrace and a hammam steps from Jemaa el-Fnaa.",
-    rating: 4.7,
-    reviews: 1024,
-  },
-  {
-    id: "grand-hotel-plaza",
-    name: "Grand Hotel Plaza",
+    id: "hotel-quirinale",
+    name: "Hotel Quirinale",
     city: "Rome",
     country: "Italy",
-    stars: 4,
-    price: 211,
     image: hotelRomeImg,
-    tagline: "Belle-époque grandeur on Via del Corso, a stroll from the Spanish Steps.",
-    rating: 4.5,
-    reviews: 1880,
+    tagline: "A classic city-center base on Via Nazionale, near the Opera House.",
+    klookUrl: "https://www.klook.com/hotels/detail/948596-hotel-quirinale/",
+    searchTerms: ["Roma", "Vatican", "Colosseum"],
+  },
+  {
+    id: "the-raj-palace",
+    name: "The Raj Palace",
+    city: "Jaipur",
+    country: "India",
+    image: hotelJaipurImg,
+    tagline: "Heritage palace rooms near Jaipur's old city and Amber Road.",
+    klookUrl: "https://www.klook.com/hotels/detail/789238-the-raj-palace-small-luxury-hotels-of-the-world/",
+    searchTerms: ["Pink City", "Amber Fort", "Rajasthan"],
+  },
+  {
+    id: "riad-hikaya",
+    name: "Riad Hikaya",
+    city: "Marrakech",
+    country: "Morocco",
+    image: riadImg,
+    tagline: "Kasbah-area riad with a rooftop terrace and spa near the Saadian Tombs.",
+    klookUrl: "https://www.klook.com/hotels/detail/42339-riad-hikaya/",
+    searchTerms: ["Marrakesh", "Medina", "Kasbah"],
+  },
+  {
+    id: "casual-rinascimento-firenze",
+    name: "Casual Rinascimento Firenze",
+    city: "Florence",
+    country: "Italy",
+    image: florenceImg,
+    tagline: "Central Florence stay a short walk from Piazza della Signoria.",
+    klookUrl: "https://www.klook.com/hotels/detail/1135094-casual-rinascimento-firenze-hotel/",
+    searchTerms: ["Firenze", "Duomo", "Tuscany"],
+  },
+  {
+    id: "leela-ambience-delhi",
+    name: "The Leela Ambience Convention Hotel",
+    city: "Delhi",
+    country: "India",
+    image: delhiImg,
+    tagline: "A comfortable New Delhi base for exploring Old Delhi and the Red Fort.",
+    klookUrl: "https://www.klook.com/hotels/detail/255464-the-leela-ambience-convention-hotel-delhi/",
+    searchTerms: ["New Delhi", "Chandni Chowk", "Red Fort"],
+  },
+  {
+    id: "riad-fes-baraka",
+    name: "Riad Fes Baraka",
+    city: "Fes",
+    country: "Morocco",
+    image: fesImg,
+    tagline: "A medina riad close to the Blue Gate and Dar Batha Museum.",
+    klookUrl: "https://www.klook.com/hotels/detail/324082-riad-fes-baraka/",
+    searchTerms: ["Fez", "Fes el Bali", "Medina"],
+  },
+  {
+    id: "il-san-pietro",
+    name: "Il San Pietro di Positano",
+    city: "Positano",
+    country: "Italy",
+    image: italyImg,
+    tagline: "A cliffside Amalfi Coast retreat with sea views and a private beach.",
+    klookUrl: "https://www.klook.com/hotels/detail/1598-il-san-pietro-di-positano/",
+    searchTerms: ["Amalfi Coast", "Salerno", "Coastal"],
+  },
+  {
+    id: "oberoi-amarvilas",
+    name: "The Oberoi Amarvilas, Agra",
+    city: "Agra",
+    country: "India",
+    image: tajSunriseImg,
+    tagline: "A Taj Mahal-area stay for an early visit to the monument.",
+    klookUrl: "https://www.klook.com/hotels/detail/445514-the-oberoi-amarvilas-agra/",
+    searchTerms: ["Taj Mahal", "Golden Triangle"],
+  },
+  {
+    id: "touareg-luxury-camp",
+    name: "Touareg Luxury Camp",
+    city: "Merzouga",
+    country: "Morocco",
+    image: saharaImg,
+    tagline: "A small desert camp near the dunes of Erg Chebbi.",
+    klookUrl: "https://www.klook.com/hotels/detail/142668-touareg-luxury-camp/",
+    searchTerms: ["Sahara", "Desert", "Erg Chebbi"],
   },
 ];
+
+const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+
+export function findHotels(query: string): Hotel[] {
+  const term = normalizeSearch(query);
+  if (!term) return hotels;
+  return hotels.filter((hotel) =>
+    [hotel.name, hotel.city, hotel.country, ...hotel.searchTerms].some((value) => normalizeSearch(value).includes(term)),
+  );
+}
 
 /* --------------------------------- Flights --------------------------------- */
 

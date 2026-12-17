@@ -1,7 +1,6 @@
-import { useState, type FormEvent } from "react";
 import { Link } from "../router";
-import { Container, Logo, Button } from "../ui";
-import { IconArrowLeft, IconBadge, IconCheck, IconCircleCheck, IconHeadphones, IconMail, IconSparkles } from "../icons";
+import { Container, Logo } from "../ui";
+import { IconArrowLeft, IconBadge, IconHeadphones, IconSparkles } from "../icons";
 
 export function NotFound() {
   return (
@@ -17,40 +16,26 @@ export function NotFound() {
 }
 
 const pillars = [
-  { icon: IconSparkles, title: "Handpicked, not harvested", text: "Every tour, hotel and route is chosen by a small editorial team and re-checked each season. We list fewer things so that everything we list is good." },
-  { icon: IconBadge, title: "Transparent pricing", text: "You pay the partner's price. We earn a commission from the booking platform — never from you — and we tell you so on every page." },
-  { icon: IconHeadphones, title: "Humans on call", text: "Plans change. Our support team answers within the hour, in English, French, Hindi and Arabic, seven days a week." },
+  { icon: IconSparkles, title: "Three destinations", text: "Explore Italy, India and Morocco through practical itineraries, stays and experience ideas." },
+  { icon: IconBadge, title: "Clear provider links", text: "Prices shown as examples are not live quotes. Check availability and terms on the provider's website." },
+  { icon: IconHeadphones, title: "Support where you book", text: "The provider you choose handles confirmations, booking changes and customer service." },
 ];
 
 export function AboutPage({ contact = false }: { contact?: boolean }) {
-  const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [error, setError] = useState("");
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (form.name.trim().length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email) || form.message.trim().length < 10) {
-      setError("Please fill in your name, a valid email and a short message.");
-      return;
-    }
-    setError("");
-    setSent(true);
-  };
-
   return (
     <>
       <section className="bg-surface py-14 sm:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">{contact ? "Contact" : "About Magik Travel"}</p>
-            <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">{contact ? "We'd love to hear from you." : "Three countries, one honest travel guide."}</h1>
+            <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">{contact ? "Questions about your trip?" : "Three countries, one honest travel guide."}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              Magik Travel started as a newsletter comparing flights to Rome, Delhi and Marrakech. Today it's a curated booking site for Italy, India and Morocco — built on the belief that fewer, better options beat an endless list.
+              Magik Travel brings together trip ideas for Italy, India and Morocco. Browse routes, stays and experiences here, then confirm the current options on the provider's site.
             </p>
           </div>
           <div className="rounded-2xl bg-white p-6 shadow-card">
             <Logo height={104} />
-            <p className="mt-4 text-sm text-muted">Founded 2022 · 14 editorial contributors across 3 countries</p>
+            <p className="mt-4 text-sm text-muted">Italy · India · Morocco</p>
           </div>
         </Container>
       </section>
@@ -71,61 +56,18 @@ export function AboutPage({ contact = false }: { contact?: boolean }) {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-surface py-12">
-        <Container className="grid grid-cols-2 gap-6 text-center sm:grid-cols-4">
-          {[
-            ["3", "destinations"],
-            ["25+", "partner operators"],
-            ["48", "curated experiences"],
-            ["12k+", "travellers guided"],
-          ].map(([n, l]) => (
-            <div key={l}>
-              <p className="text-4xl font-bold tabular-nums text-brand">{n}</p>
-              <p className="mt-1 text-sm text-muted">{l}</p>
-            </div>
-          ))}
-        </Container>
-      </section>
-
       <section className="py-14">
         <Container>
           <div id="contact" className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Talk to us</h2>
-            <p className="mt-3 text-muted">Questions about a tour, a booking or a partnership? We reply within one business day.</p>
-            <p className="mt-6 flex items-center gap-2 text-sm">
-              <IconMail size={16} className="text-brand" /> hello@magiktravel.example
-            </p>
-            <p className="mt-2 flex items-center gap-2 text-sm">
-              <IconCircleCheck size={16} className="text-success" /> Partnering with Travelpayouts, Viator and GetYourGuide
-            </p>
-          </div>
-          <div className="rounded-2xl border border-line p-6">
-            {sent ? (
-              <div className="py-6 text-center">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success-soft text-success">
-                  <IconCheck size={26} />
-                </span>
-                <p className="mt-4 text-lg font-semibold">Message sent</p>
-                <p className="mt-1 text-sm text-muted">Thanks {form.name.split(" ")[0]} — we'll be in touch shortly.</p>
-                <Button variant="outline" className="mt-5" onClick={() => setSent(false)}>
-                  Send another
-                </Button>
-              </div>
-            ) : (
-              <form onSubmit={submit} className="space-y-3">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" className="h-11 rounded-lg border border-line px-3 text-sm outline-none focus:border-brand" />
-                  <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email address" className="h-11 rounded-lg border border-line px-3 text-sm outline-none focus:border-brand" />
-                </div>
-                <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="How can we help?" rows={5} className="w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-brand" />
-                {error && <p className="text-sm text-danger">{error}</p>}
-                <Button type="submit" className="w-full sm:w-auto">
-                  Send message
-                </Button>
-              </form>
-            )}
-          </div>
+            <div>
+              <h2 className="text-2xl font-bold sm:text-3xl">Booking assistance</h2>
+              <p className="mt-3 text-muted">For a flight, stay or activity you purchased, use the contact details in your provider confirmation. Magik Travel does not access or change provider reservations.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">About our links</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Our curated links currently open the provider's site directly. For details about external booking links and commissions, read the affiliate disclosure.</p>
+              <Link to="/disclosure" className="mt-4 inline-flex text-sm font-semibold text-brand hover:underline">Read affiliate disclosure</Link>
+            </div>
           </div>
         </Container>
       </section>
@@ -136,22 +78,22 @@ export function AboutPage({ contact = false }: { contact?: boolean }) {
 const legal = {
   privacy: {
     title: "Privacy Policy",
-    intro: "This is a demonstration website. The policy below explains, in plain language, how a site like this would handle your information.",
+    intro: "Magik Travel is a travel guide. Booking details and payments are entered directly on the provider's website, not here.",
     sections: [
-      ["What we collect", "We store your bookings in your browser's local storage so you can review them later. We do not send your name, email or travel dates to any server."],
+      ["What we collect", "Magik Travel does not process payments or confirm travel reservations. Hotel, tour and flight bookings are completed on the provider's website."],
       ["Cookies & analytics", "Anonymous, aggregate analytics may be used to understand which destinations are popular. No advertising profiles are built."],
-      ["Partner links", "When you follow a link to a partner such as Viator or GetYourGuide, their own privacy policies apply to the booking process."],
-      ["Your choices", "You can clear stored bookings at any time from the 'My bookings' panel, or by clearing your browser's site data."],
+      ["Partner links", "When you follow a link to a provider such as Klook or Aviasales, their own privacy policies apply to the booking process."],
+      ["Your choices", "You can browse Magik Travel without visiting a provider. The provider handles any booking details you choose to submit there."],
     ],
   },
   disclosure: {
     title: "Affiliate Disclosure",
-    intro: "Magik Travel is reader-supported. Some links on this site are affiliate links, which means we may earn a commission if you book through them.",
+    intro: "Magik Travel may use affiliate tools in the future. The current curated listing links open provider pages directly without affiliate tracking.",
     sections: [
-      ["How it works", "When you click through to a partner and complete a booking, the partner pays us a small commission. The price you pay is exactly the same as booking directly."],
-      ["Who our partners are", "Tours and activities are fulfilled by Viator and GetYourGuide. Flight and hotel results are provided through the Travelpayouts network."],
-      ["What it means for our recommendations", "Commissions do not influence which experiences we feature. Our editors select tours and stays first; affiliate availability is checked afterwards."],
-      ["Questions", "If you'd like to know more, reach out through the contact form on the About page."],
+      ["How it works", "Some tools on Magik Travel may be affiliate links. The curated Klook and Aviasales listing links currently open those providers directly without affiliate tracking. If tracked tools are added later, a commission may be earned at no extra cost to you."],
+      ["Who our partners are", "Curated stays and experience examples link to Klook. Flight route ideas link to Aviasales. Those direct links are not affiliate-tracked until Magik Travel's own partner tools are configured."],
+      ["What it means for our recommendations", "The listed stays and experiences are examples, not live inventory. Confirm all prices, terms and availability on the provider's page."],
+      ["Questions", "Read the details on the provider's listing before paying or contact that provider about an existing booking."],
     ],
   },
 };

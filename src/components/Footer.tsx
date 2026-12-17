@@ -46,7 +46,7 @@ export function Footer() {
           title="Travel Resources"
           links={[
             ["Flight Search", "/search?type=flights"],
-            ["Hotel Deals", "/search?type=hotels"],
+            ["Popular Stays", "/search?type=hotels"],
             ["Tours & Activities", "/search?type=activities"],
             ["Travel Guides", "/blog"],
           ]}
@@ -65,7 +65,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Magik Travel. All rights reserved.</p>
-          <p>Magik Travel earns a commission on bookings made through partner links at no extra cost to you.</p>
+          <p>Prices and availability are confirmed on the provider site. Direct listing links are not currently affiliate-tracked.</p>
         </Container>
       </div>
     </footer>
