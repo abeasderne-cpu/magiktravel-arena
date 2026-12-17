@@ -258,7 +258,7 @@ function BlogSection() {
           }
         />
         <div ref={row} className="no-scrollbar -mx-4 flex snap-x gap-6 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-          {posts.slice(0, 3).map((p) => (
+          {posts.map((p) => (
             <BlogCard key={p.slug} post={p} data-card="" className="w-[82%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]" />
           ))}
         </div>
