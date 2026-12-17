@@ -78,17 +78,21 @@ async function initDb() {
       updated_at TIMESTAMPTZ DEFAULT now()
     )`);
 
-  const { rows } = await pool.query("SELECT COUNT(*)::int AS c FROM posts");
-  if (rows[0].c === 0) {
-    const seedsPath = [
-      path.join(__dirname, "shared", "blog-seeds.json"), // Docker layout
-      path.join(__dirname, "..", "shared", "blog-seeds.json"), // local dev
-    ].find((p) => fs.existsSync(p));
-    if (seedsPath) {
-      const seeds = JSON.parse(fs.readFileSync(seedsPath, "utf8"));
-      for (const p of seeds) await upsertPost(p);
-      console.log(`Seeded ${seeds.length} posts`);
+  const seedsPath = [
+    path.join(__dirname, "shared", "blog-seeds.json"), // Docker layout
+    path.join(__dirname, "..", "shared", "blog-seeds.json"), // local dev
+  ].find((p) => fs.existsSync(p));
+  if (seedsPath) {
+    const seeds = JSON.parse(fs.readFileSync(seedsPath, "utf8"));
+    for (const p of seeds) {
+      await pool.query(
+        `INSERT INTO posts (slug, title, country, image, excerpt, date, read_time, author, blocks, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, now())
+         ON CONFLICT (slug) DO NOTHING`,
+        [p.slug, p.title, p.country, p.image || "", p.excerpt || "", p.date || "", p.readTime || "", p.author || "", JSON.stringify(p.blocks || [])],
+      );
     }
+    console.log(`Ensured ${seeds.length} starter posts are present`);
   }
 }
 
